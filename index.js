@@ -47,6 +47,50 @@ app.get("/api/employees", async (req, res) => {
   }
 });
 
+// GET SINGLE EMPLOYEE API
+app.get("/api/employee/:id", async (req, res) => {
+  try {
+    const employee = await Employee.findById(req.params.id);
+    console.log(employee);
+    if (employee) {
+      return res.json(employee);
+    }
+
+    return res.status(404).json({
+      message: "Employee Not Found",
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
+});
+// DELETE API
+app.delete('/api/employees',async(req,res)=>{
+try {
+ const {id} = req.body;
+  await Employee.findByIdAndDelete(id);
+   res.json({
+      message: "Employee Deleted Successfully",
+    });
+}catch (error) {
+  res.status(500).json({
+    message: error.message,
+  });
+}});
+
+// UPDATE API
+app.put('/api/employees',async(req,res)=>{
+try{
+ await Employee.findByIdAndUpdate(req.params.id,req.body,{new:true});
+ res.json({    message: "Employee Updated Successfully",
+  });
+}catch(error){
+  res.status(500).json({    message: error.message,
+  }); 
+}
+})
 
 const PORT = 5000;
 
